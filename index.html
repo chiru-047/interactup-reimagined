@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InteractUp — Start speaking. Start leading.</title>
+<meta name="description" content="InteractUp is a free public speaking, debate and leadership community for students, professionals and founders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16121f;--paper:#fbf8f3;--sun:#ff5a36;--sun2:#ffb627;--plum:#3b1f5c;--mint:#2bb6a3;--muted:#6b6478;--card:#ffffff;--line:#e8e2d9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Fraunces,serif;font-weight:800;font-size:22px;text-decoration:none}
+.logo span{color:var(--sun)}
+.links{display:flex;gap:22px;font-size:15px}
+.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.sun{background:var(--sun)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.menu{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+header.hero{padding:84px 0 56px;position:relative;overflow:hidden}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(40px,7vw,84px);line-height:1.02;margin:0 0 18px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:600px;color:var(--muted);margin:0 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;z-index:-1}
+.b1{width:340px;height:340px;background:var(--sun2);right:-140px;top:30px}
+.b2{width:180px;height:180px;background:var(--mint);right:120px;top:300px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px;max-width:720px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{font-family:Fraunces,serif;font-size:34px;display:block}
+.stat span{color:var(--muted);font-size:14px}
+section{padding:72px 0}
+h2{font-family:Fraunces,serif;font-size:clamp(30px,4vw,46px);margin:0 0 10px;letter-spacing:-.5px}
+.sub{color:var(--muted);max-width:620px;margin:0 0 34px}
+/* speaker booth */
+.booth{background:var(--plum);color:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.booth h2{color:#fff}.booth .sub{color:#d9cdea}
+.topic{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.35);border-radius:18px;padding:22px;font-family:Fraunces,serif;font-size:24px;min-height:110px;display:flex;align-items:center}
+.ring{width:190px;height:190px;margin:0 auto 18px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font:800 46px Fraunces,serif}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.score{display:none;margin-top:18px;background:#fff;color:var(--ink);border-radius:16px;padding:16px}
+.score label{display:flex;justify-content:space-between;font-size:14px;margin:8px 0 2px}
+.score input{width:100%;accent-color:var(--sun)}
+.score .total{font-weight:600;margin-top:10px}
+/* ecosystems */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px;font:500 14px Inter;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.eco{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;transition:transform .2s,box-shadow .2s}
+.eco:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(22,18,31,.08)}
+.eco .tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.eco h3{margin:8px 0 6px;font-size:19px}.eco p{margin:0;color:var(--muted);font-size:14.5px}
+/* path */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#fff;font-weight:700;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--muted);font-size:14.5px}
+/* chapter */
+.chapter{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
+.chapter ul{margin:0;padding-left:20px;color:var(--muted)}.chapter li{margin:6px 0}
+form{display:grid;gap:10px}
+input,select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:15px Inter;background:var(--paper)}
+.ok{display:none;background:#e7f7f3;color:#11695d;padding:12px;border-radius:12px;font-size:14px}
+footer{background:var(--ink);color:#cfc9d8;padding:48px 0 30px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:#fff;text-decoration:none;margin-right:16px}
+.quote{font-family:Fraunces,serif;font-size:22px;color:#fff;max-width:520px}
+.reveal{opacity:0;transform:translateY(18px);transition:all .6s ease}.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){.links{display:none}.links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--paper);padding:16px 22px;border-bottom:1px solid var(--line)}.menu{display:block}.booth,.chapter{grid-template-columns:1fr;padding:26px}.path{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr 1fr}.b1{width:220px;height:220px}}
+@media(max-width:520px){.path{grid-template-columns:1fr}.stat b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Interact<span>Up</span></a>
+  <div class="links" id="links">
+    <a href="#booth">Speaker Booth</a><a href="#ecosystems">Ecosystems</a><a href="#path">Your path</a><a href="#chapter">Campus chapters</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a class="btn sun" href="#join">Join free</a>
+    <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <h1>You don't have to be great to start.<br>You have to <em>start</em> to be great.</h1>
+  <p class="lead">InteractUp is a free community for public speaking, debate and leadership. Students, working professionals and founders practise together, beat stage fear and work on live projects.</p>
+  <div class="cta"><a class="btn" href="#booth">Try the 30-second booth</a><a class="btn ghost" href="#ecosystems">Explore the community</a></div>
+  <div class="stats">
+    <div class="stat"><b data-count="6000">0</b><span>community members</span></div>
+    <div class="stat"><b data-count="45">0</b><span>campus chapters</span></div>
+    <div class="stat"><b data-count="13">0</b><span>ecosystems to grow in</span></div>
+  </div>
+</div></header>
+
+<section id="booth"><div class="wrap">
+  <div class="booth reveal">
+    <div>
+      <h2>The 30-Second Speaker Booth</h2>
+      <p class="sub">Get a random topic, think for 5 seconds, then speak for 30. When the timer ends, score yourself honestly. Do it every day and watch the fear shrink.</p>
+      <div class="topic" id="topic">Press "New topic" to begin.</div>
+      <div class="controls" style="justify-content:flex-start;margin-top:14px">
+        <button class="btn sun" id="newTopic">New topic</button>
+        <select id="cat" aria-label="Topic category"><option value="all">Any category</option><option value="fun">Fun</option><option value="career">Career</option><option value="society">Society</option><option value="tech">Tech</option></select>
+      </div>
+    </div>
+    <div>
+      <div class="ring">
+        <svg width="190" height="190"><circle cx="95" cy="95" r="82" stroke="rgba(255,255,255,.15)" stroke-width="12" fill="none"/><circle id="arc" cx="95" cy="95" r="82" stroke="#ffb627" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="515.2" stroke-dashoffset="0"/></svg>
+        <div class="t" id="time">30</div>
+      </div>
+      <div class="controls"><button class="btn" id="start" style="background:#fff;color:#16121f">Start speaking</button><button class="btn ghost" id="reset" style="color:#fff;border-color:#fff">Reset</button></div>
+      <div class="score" id="score">
+        <b>Rate your round</b>
+        <label>Started without freezing <span id="v1">3</span></label><input type="range" min="1" max="5" value="3" id="s1">
+        <label>Clear structure (point, reason, example) <span id="v2">3</span></label><input type="range" min="1" max="5" value="3" id="s2">
+        <label>Few fillers (um, like, basically) <span id="v3">3</span></label><input type="range" min="1" max="5" value="3" id="s3">
+        <div class="total" id="total"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="ecosystems"><div class="wrap">
+  <h2 class="reveal">13 ecosystems. Pick where you grow.</h2>
+  <p class="sub reveal">Every member starts in the core community, then joins the circles that match their goals.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="path"><div class="wrap">
+  <h2 class="reveal">Your path in InteractUp</h2>
+  <p class="sub reveal">Nobody is expected to be confident on day one.</p>
+  <div class="path">
+    <div class="step reveal"><h3>Join the community</h3><p>Free, on WhatsApp. Introduce yourself and get the weekly schedule.</p></div>
+    <div class="step reveal"><h3>Speak every week</h3><p>Fluency batches and impromptu debates in small, friendly groups.</p></div>
+    <div class="step reveal"><h3>Compete and climb</h3><p>National speaking competitions, mock interviews and certificate streaks.</p></div>
+    <div class="step reveal"><h3>Lead and build</h3><p>Run a chapter, work on live projects, pitch at the start-up group.</p></div>
+  </div>
+</div></section>
+
+<section id="chapter"><div class="wrap">
+  <div class="chapter reveal">
+    <div>
+      <h2>Bring InteractUp to your campus</h2>
+      <p class="sub" style="margin-bottom:14px">Start a chapter and give your college a place to practise speaking, debating and leading.</p>
+      <ul><li>Campus speaking competitions and debates</li><li>Internship and live-project opportunities</li><li>Immersion programmes with other chapters</li><li>Leadership roles for the founding team</li></ul>
+    </div>
+    <form id="chapterForm">
+      <input required placeholder="Your name" aria-label="Your name">
+      <input required placeholder="College" aria-label="College">
+      <input required placeholder="City" aria-label="City">
+      <select aria-label="Your year"><option>1st year</option><option>2nd year</option><option>3rd year</option><option>Final year</option><option>Faculty</option></select>
+      <button class="btn sun" type="submit">Request a chapter</button>
+      <div class="ok" id="ok">Thanks! This demo does not send data anywhere; on the live site this would go to the chapter team.</div>
+    </form>
+  </div>
+</div></section>
+
+<section id="join" style="padding-top:0"><div class="wrap" style="text-align:center">
+  <h2 class="reveal">Your first step takes 30 seconds.</h2>
+  <p class="sub reveal" style="margin:0 auto 24px">Join the community, say hello, and speak at the next session.</p>
+  <a class="btn sun" href="http://www.interactup.in" target="_blank" rel="noopener">Join InteractUp free</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="quote">Start where you are. Speak a little better every week.</div><p style="margin-top:12px;font-size:14px">A reimagined concept site for InteractUp, built for the InteractUp Nexus National Hackathon.</p></div>
+  <div><a href="https://www.linkedin.com/company/interactup" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/interactup" target="_blank" rel="noopener">Instagram</a><a href="http://www.interactup.in" target="_blank" rel="noopener">Current site</a></div>
+</div></footer>
+
+<script>
+const TOPICS={fun:["If you could add one subject to every school, what would it be?","The best meal you have ever had","Tea or coffee: defend your side","A superpower that would be useless in real life","Your hometown in 30 seconds"],
+career:["The most useful thing college did not teach you","Should everyone do an internship before graduating?","Describe yourself without using your job title","What makes a good team leader?","One skill you want to master in 5 years"],
+society:["Should voting be compulsory?","Is social media making us more lonely?","How can cities be safer for women at night?","Should every student learn a third language?","One small change that would make your street better"],
+tech:["Will AI make exams pointless?","Should phones be banned in classrooms?","The app you would delete forever","Is remote work here to stay?","Explain the internet to someone from 1950"]};
+const $=s=>document.querySelector(s);
+let left=30,timer=null;const C=515.2;
+function draw(){$('#time').textContent=left;$('#arc').style.strokeDashoffset=C*(1-left/30)}
+$('#newTopic').onclick=()=>{const c=$('#cat').value;const pool=c==='all'?Object.values(TOPICS).flat():TOPICS[c];$('#topic').textContent=pool[Math.floor(Math.random()*pool.length)];reset()};
+function reset(){clearInterval(timer);timer=null;left=30;draw();$('#score').style.display='none';$('#start').textContent='Start speaking'}
+$('#reset').onclick=reset;
+$('#start').onclick=()=>{if(timer)return;if($('#topic').textContent.startsWith('Press'))$('#newTopic').click();$('#start').textContent='Speaking…';timer=setInterval(()=>{left--;draw();if(left<=0){clearInterval(timer);timer=null;$('#start').textContent='Again';$('#score').style.display='block';score()}},1000)};
+function score(){let t=0;[1,2,3].forEach(i=>{const v=+$('#s'+i).value;$('#v'+i).textContent=v;t+=v});$('#total').textContent=`Your round: ${t}/15 — `+(t>=12?'brilliant, try a harder topic next.':t>=8?'solid. Same time tomorrow?':'every speaker starts here. Go again.')}
+['#s1','#s2','#s3'].forEach(s=>$(s).oninput=score);
+const ECO=[["Soft skills & stage","Core Student Community","Mock interviews, national speaking competitions and weekly practice."],["Soft skills & stage","Fluency & Weekend Sessions","Weekly batches and impromptu debates to build fluency."],["Soft skills & stage","Theatre Group","Voice, expression and stage presence through theatre."],["Soft skills & stage","Connect Circle","Peer support circles and city meetups."],["Hard skills & careers","InteractUp Professionals","Networking meetups for working professionals."],["Hard skills & careers","Mind Nutrients","Peer teaching on AI, valuation, strategy and more."],["Hard skills & careers","LinkedIn Personal Branding","Build a profile and voice that gets noticed."],["Execution & startups","Live Projects","Audits, field research and market studies with real organisations."],["Execution & startups","Blueprint Syndicate","Turn ideas into structured plans with a team."],["Execution & startups","Start-Up Group","Pitching practice and funding expos for founders."],["Wellness & global","InteractUp Social","School and community welfare initiatives."],["Wellness & global","InteractUp International","Monthly online meets with members across the world."],["Wellness & global","InspireTalk","Sessions with leaders and changemakers."]];
+const COL={"Soft skills & stage":"var(--sun)","Hard skills & careers":"var(--plum)","Execution & startups":"var(--mint)","Wellness & global":"#c98a00"};
+const cats=["All",...Object.keys(COL)];let cur="All";
+function renderEco(){$('#filters').innerHTML=cats.map(c=>`<button class="chip ${c===cur?'on':''}" data-c="${c}">${c}</button>`).join('');
+$('#grid').innerHTML=ECO.filter(e=>cur==="All"||e[0]===cur).map(e=>`<div class="eco"><div class="tag" style="color:${COL[e[0]]}">${e[0]}</div><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('');
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cur=b.dataset.c;renderEco()})}
+renderEco();
+$('#chapterForm').onsubmit=e=>{e.preventDefault();$('#ok').style.display='block';e.target.reset()};
+$('#menu').onclick=()=>$('#links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(end/60));const t=setInterval(()=>{n=Math.min(end,n+step);el.textContent=n.toLocaleString('en-IN')+(n===end?'+':'');if(n===end)clearInterval(t)},20)});
+draw();
+</script>
+</body>
+</html>
